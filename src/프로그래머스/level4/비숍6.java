@@ -1,9 +1,9 @@
-package 프로그래머스.level3;
+package 프로그래머스.level4;
 
 import java.util.*;
 import java.io.*;
 
-public class 비숍5 {
+public class 비숍6 {
 
     static int N;
     static int[][] board;
@@ -19,10 +19,12 @@ public class 비숍5 {
         StringTokenizer st;
 
         N = Integer.parseInt(br.readLine());
-
         board = new int[N][N];
-        white = new ArrayList<>();
+
+        blackMax = 0;
+        whiteMax = 0;
         black = new ArrayList<>();
+        white = new ArrayList<>();
 
         for(int i=0;i<N;i++){
             st = new StringTokenizer(br.readLine());
@@ -38,22 +40,17 @@ public class 비숍5 {
             }
         }
 
-        blackMax = 0;
-        whiteMax = 0;
-
         diag1 = new boolean[2*N-1];
         diag2 = new boolean[2*N-1];
 
-        dfs(0, 0, white, false);
+        dfs(0, 0,white, false);
 
         Arrays.fill(diag1, false);
         Arrays.fill(diag2, false);
 
-        dfs(0, 0, black, true);
-
+        dfs(0, 0,black,true);
 
         System.out.println(blackMax + whiteMax);
-
     }
 
     static void dfs(int idx, int count, List<int[]> list, boolean isBlack){
@@ -66,19 +63,21 @@ public class 비숍5 {
             return;
         }
 
+        dfs(idx+1, count, list, isBlack);
+
         int[] cur = list.get(idx);
         int r = cur[0];
         int c = cur[1];
 
-        dfs(idx+1, count, list, isBlack);
-
-        int dia1 = r+c; //오른쪽 아래 대각선
-        int dia2 = r-c+N-1; //왼쪽 아래 대각선
+        int dia1 = r - c + N - 1;
+        int dia2 = r + c;
 
         if(!diag1[dia1] && !diag2[dia2]){
             diag1[dia1] = true;
             diag2[dia2] = true;
-            dfs(idx+1, count+1,list,isBlack);
+
+            dfs(idx+1, count+1, list, isBlack);
+
             diag1[dia1] = false;
             diag2[dia2] = false;
 
