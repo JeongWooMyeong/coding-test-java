@@ -18,7 +18,7 @@ public class K번째수8 {
         answer = 0;
 
         long left = 0;
-        long right = N * N;
+        long right = (long) N * N;
 
         while(left <= right){
             long mid = (left + right) / 2;
